@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InnovateX | Web & App Agency</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">Innovate<span>X</span></h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Packages</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h1>Grow Your Business Online in 7–14 Days</h1>
+    <p>Websites & Mobile Apps for Restaurants, Cafes & Hotels</p>
+    <button onclick="scrollToPricing()">View Packages</button>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="section">
+    <h2>About InnovateX</h2>
+    <p class="section-text">
+        InnovateX is a creative digital agency focused on helping local businesses
+        grow online. We specialize in building modern websites and mobile apps
+        for restaurants, cafes, hotels, and small businesses.
+        <br><br>
+        Our mission is simple — provide affordable, high-quality digital solutions
+        with fast delivery and long-term support.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section gray">
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌐 Website Development</h3>
+            <p>
+                Professional, fast and mobile-friendly websites designed
+                to increase your online presence and customer trust.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📱 Mobile App Development</h3>
+            <p>
+                Android apps for restaurants and businesses with menu,
+                offers, notifications and admin control.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎨 UI/UX Design</h3>
+            <p>
+                Clean, modern and user-friendly interfaces that convert
+                visitors into customers.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚙️ Maintenance & Support</h3>
+            <p>
+                Continuous updates, security monitoring and technical
+                support after deployment.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- WORKING PROCESS -->
+<section id="process" class="section">
+    <h2>Our Working Process</h2>
+
+    <div class="cards process">
+
+        <div class="card">
+            <h3>1️⃣ Requirement</h3>
+            <p>We understand your business goals and project needs.</p>
+        </div>
+
+        <div class="card">
+            <h3>2️⃣ Planning</h3>
+            <p>We design structure, layout and technical approach.</p>
+        </div>
+
+        <div class="card">
+            <h3>3️⃣ Design</h3>
+            <p>UI/UX prototype shared before development.</p>
+        </div>
+
+        <div class="card">
+            <h3>4️⃣ Development</h3>
+            <p>Website or app is built using modern technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>5️⃣ Testing</h3>
+            <p>Performance, responsiveness and security testing.</p>
+        </div>
+
+        <div class="card">
+            <h3>6️⃣ Delivery</h3>
+            <p>Final deployment with training and support.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section gray">
+    <h2>Website Packages</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🟢 Static Website</h3>
+            <h4>₹7,999</h4>
+            <ul>
+                <li>3–4 Pages</li>
+                <li>Responsive Design</li>
+                <li>Google Maps</li>
+                <li>Basic SEO</li>
+            </ul>
+            <button onclick="openOrder('Static Website - ₹7,999')">Order Now</button>
+        </div>
+
+        <div class="card popular">
+            <h3>🟡 Semi-Dynamic Website</h3>
+            <h4>₹14,999</h4>
+            <ul>
+                <li>Editable Menu</li>
+                <li>Offers Section</li>
+                <li>Email Contact Form</li>
+                <li>Limited Admin Access</li>
+            </ul>
+            <button onclick="openOrder('Semi-Dynamic Website - ₹14,999')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h3>🔵 Fully Dynamic Website</h3>
+            <h4>₹24,999</h4>
+            <ul>
+                <li>Admin Dashboard</li>
+                <li>Menu & Inventory</li>
+                <li>SEO Setup</li>
+                <li>Performance Optimization</li>
+            </ul>
+            <button onclick="openOrder('Fully Dynamic Website - ₹24,999')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<!-- CONTACT -->
+<section id="contact" class="section gray">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to discuss your idea? Send us a message.</p>
+
+    <div class="contact-box">
+
+        <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="phone" placeholder="Phone Number">
+
+            <textarea name="message" placeholder="Write your message..." required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+
+<!-- ORDER MODAL -->
+<div class="modal" id="orderModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeOrder()">×</span>
+
+        <h2>Place Your Order</h2>
+
+        <form id="orderForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="business" placeholder="Business Type" required>
+
+            <input type="text" name="plan" id="selectedPlan" readonly>
+
+            <select name="budget" required>
+                <option value="">Select Budget</option>
+                <option>₹5,000 – ₹10,000</option>
+                <option>₹10,000 – ₹20,000</option>
+                <option>₹20,000 – ₹40,000</option>
+                <option>₹40,000+</option>
+            </select>
+
+            <textarea name="message" placeholder="Describe your requirement..." required></textarea>
+
+            <button type="submit">Submit Order</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 InnovateX Agency. All rights reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

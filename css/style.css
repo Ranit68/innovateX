@@ -1,0 +1,364 @@
+/* =====================
+   GLOBAL STYLES
+===================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #222;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+
+nav {
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+
+.hero {
+    min-height: 90vh;
+    background: linear-gradient(to right, #0f172a, #1e293b);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    max-width: 900px;
+}
+
+.hero p {
+    margin-top: 12px;
+    font-size: clamp(14px, 2.5vw, 18px);
+    opacity: 0.9;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 36px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* =====================
+   SECTION COMMON
+===================== */
+
+.section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: clamp(24px, 4vw, 34px);
+}
+
+.section p {
+    max-width: 900px;
+    margin: 15px auto 0;
+    color: #555;
+}
+
+.gray {
+    background: #f5f7fa;
+}
+
+/* =====================
+   CARDS
+===================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card {
+    background: white;
+    padding: 32px 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card ul {
+    text-align: left;
+    margin: 15px 0;
+}
+
+.card ul li {
+    margin-bottom: 6px;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popular {
+    border: 2px solid #38bdf8;
+    transform: scale(1.04);
+}
+
+/* =====================
+   PROCESS CARDS FIX
+===================== */
+
+.process .card {
+    text-align: center;
+}
+/* =====================
+   CONTACT FORM
+===================== */
+
+.contact-box {
+    max-width: 600px;
+    margin: 40px auto 0;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.contact-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.contact-box textarea {
+    resize: none;
+    min-height: 110px;
+}
+
+.contact-box button {
+    background: #38bdf8;
+    color: #000;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =====================
+   MODAL
+===================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-box h2 {
+    margin-bottom: 15px;
+}
+
+.modal-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.modal-box textarea {
+    resize: none;
+    min-height: 90px;
+}
+
+.modal-box button {
+    background: #0f172a;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+/* =====================
+   MOBILE RESPONSIVE
+===================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 6%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .popular {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero button {
+        padding: 12px 28px;
+    }
+
+    .modal-box {
+        padding: 25px;
+    }
+}
